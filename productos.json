@@ -1,0 +1,18 @@
+{
+  "products": [
+    {
+      "id": "bloqueador-50g",
+      "name": "OceanCare — Bloqueador facial mineral SPF 45+",
+      "shortName": "Bloqueador facial SPF 45+ · 50g",
+      "price": 9500,
+      "currency": "PEN",
+      "image": "oceancare-hero-logo2.png",
+      "active": true,
+      "maxQty": 10
+    }
+  ],
+  "shipping": {
+    "cost": 0,
+    "label": "Envío gratis de lanzamiento"
+  }
+}

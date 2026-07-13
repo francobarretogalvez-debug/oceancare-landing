@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://checkout.culqi.com/js/v4" defer></script>
+<script src="https://3ds.culqi.com" defer></script>
 <style>
   :root{
     --bone:#F2EDE4;
@@ -187,6 +189,67 @@
   .foot-top .logo{color:var(--bone);}
   .legal{font-size:11.5px;line-height:1.7;color:rgba(242,237,228,.42);max-width:80ch;font-weight:300;}
 
+  /* ── carrito ─────────────────────────────── */
+  .cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+    border-radius:20px;background:var(--ocean);color:var(--bone);font-size:11px;font-weight:600;
+    margin-left:8px;padding:0 6px;vertical-align:middle;}
+  .cart-overlay{position:fixed;inset:0;background:rgba(26,26,26,.45);z-index:200;opacity:0;
+    pointer-events:none;transition:.35s;}
+  .cart-overlay.open{opacity:1;pointer-events:auto;}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bone);
+    z-index:201;transform:translateX(100%);transition:.45s cubic-bezier(.16,1,.3,1);
+    display:flex;flex-direction:column;border-left:1px solid rgba(26,26,26,.1);}
+  .cart-drawer.open{transform:none;}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;
+    border-bottom:1px solid rgba(26,26,26,.1);}
+  .cart-head h3{font-family:var(--serif);font-weight:400;font-size:22px;}
+  .cart-close{background:none;border:none;font-family:var(--serif);font-size:28px;cursor:pointer;
+    color:var(--ink);line-height:1;padding:4px 8px;}
+  .cart-body{flex:1;overflow-y:auto;padding:20px 26px;}
+  .cart-empty{text-align:center;color:#777;font-weight:300;padding:60px 0;font-size:15px;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(26,26,26,.08);}
+  .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:4px;flex-shrink:0;}
+  .ci-info{flex:1;min-width:0;}
+  .ci-name{font-size:14px;font-weight:500;line-height:1.35;}
+  .ci-price{font-size:13px;color:#6a6a6a;margin-top:2px;}
+  .ci-controls{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .qty-btn{width:28px;height:28px;border:1px solid rgba(26,26,26,.25);background:transparent;
+    border-radius:50%;cursor:pointer;font-size:15px;line-height:1;color:var(--ink);transition:.25s;}
+  .qty-btn:hover{border-color:var(--ocean);color:var(--ocean);}
+  .qty-num{font-size:14px;font-weight:600;min-width:20px;text-align:center;}
+  .ci-remove{background:none;border:none;font-size:11.5px;color:#999;cursor:pointer;
+    text-decoration:underline;margin-left:auto;}
+  .ci-remove:hover{color:var(--ocean);}
+  .cart-foot{border-top:1px solid rgba(26,26,26,.1);padding:20px 26px 26px;}
+  .cart-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#555;}
+  .cart-row.total{font-size:18px;font-weight:600;color:var(--ink);padding-top:10px;}
+  .cart-row .free{color:var(--ocean);font-weight:600;}
+  .cart-foot .btn{width:100%;margin-top:16px;}
+  .cart-error{background:rgba(168,81,43,.08);border:1px solid rgba(168,81,43,.3);color:var(--ocean-soft);
+    font-size:13.5px;padding:12px 16px;border-radius:8px;margin-top:14px;display:none;}
+  .cart-error.show{display:block;}
+  /* form envío dentro del drawer */
+  .ship-form{display:none;}
+  .ship-form.show{display:block;}
+  .cart-step-items.hide{display:none;}
+  .ship-form label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:600;color:#6a6a6a;margin:14px 0 6px;}
+  .ship-form input{width:100%;border:1px solid rgba(26,26,26,.25);background:transparent;
+    border-radius:10px;padding:12px 16px;font-family:var(--sans);font-size:15px;color:var(--ink);
+    outline:none;transition:.3s;}
+  .ship-form input:focus{border-color:var(--ocean);}
+  .ship-back{background:none;border:none;font-size:12.5px;color:#777;cursor:pointer;
+    text-decoration:underline;margin-top:12px;display:block;}
+  /* success overlay */
+  .success-overlay{position:fixed;inset:0;background:rgba(242,237,228,.97);z-index:300;display:none;
+    align-items:center;justify-content:center;padding:24px;}
+  .success-overlay.show{display:flex;}
+  .success-card{max-width:480px;text-align:center;}
+  .success-card .mark{font-family:var(--serif);font-size:60px;color:var(--ocean);line-height:1;}
+  .success-card h2{font-size:clamp(30px,5vw,44px);margin:18px 0 14px;}
+  .success-card p{font-size:15.5px;font-weight:300;color:#444;margin-bottom:8px;}
+  .success-card .order-id{font-size:12.5px;color:#999;letter-spacing:.06em;margin:14px 0 26px;}
+
   @media(max-width:860px){
     .hero .wrap,.ritual .wrap,.founders .wrap{grid-template-columns:1fr;gap:40px;}
     .hero-img,.ritual-img,.founders-img{order:-1;max-height:62vh;}
@@ -210,7 +273,7 @@
       <li><a href="#founders">Historia</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#comprar" class="nav-cta">Comprar</a>
+    <a href="#" class="nav-cta" onclick="return abrirCarrito(event)">Carrito<span class="cart-badge" id="cartBadge">0</span></a>
   </div>
 </nav>
 
@@ -222,9 +285,9 @@
       <h1>La mejor protección<br>se <em>ve.</em></h1>
       <p class="lede">Bloqueador facial 100% mineral SPF 45+ con color. Protege e hidrata tu piel en el mar, el deporte y el sol — para todos los que viven al aire libre. Con cacao peruano.</p>
       <div class="signup" id="comprar">
-        <a href="#" class="btn" onclick="return comprar(event)">Comprar — S/95</a>
+        <a href="#" class="btn" onclick="return agregarYAbrir(event)">Agregar al carrito — S/95</a>
       </div>
-      <p class="microcopy"><b>Envío gratis</b> de lanzamiento · Pagas con tarjeta o <b>Yape/Plin</b> · Hecho en Perú.</p>
+      <p class="microcopy"><b>Envío gratis</b> de lanzamiento · Pagas con tarjeta o <b>Yape</b> · Hecho en Perú.</p>
     </div>
     <div class="hero-img">
       <img src="oceancare-hero-logo2.png" alt="OceanCare bloqueador mineral con envase de bambú y logo OCEAN sobre piedra volcánica en la costa peruana" />
@@ -299,7 +362,7 @@
       <ul class="benefits">
         <li><span class="mark">◇</span><span><b>Protección + color + cuidado</b> en un solo paso (SPF 45+ mineral).</span></li>
         <li><span class="mark">◇</span><span><b>Envío gratis</b> de lanzamiento a todo el Perú.</span></li>
-        <li><span class="mark">◇</span><span>Pago seguro con <b>tarjeta o Yape/Plin</b>.</span></li>
+        <li><span class="mark">◇</span><span>Pago seguro con <b>tarjeta o Yape</b>.</span></li>
         <li><span class="mark">◇</span><span>SPF 45+ testeado, con <b>registro sanitario</b>.</span></li>
         <li><span class="mark">◇</span><span>Hecho en Perú con <b>cacao peruano</b>, coco y karité.</span></li>
       </ul>
@@ -327,7 +390,7 @@
     <h2>Cómo <em>funciona</em></h2>
     <div class="steps-grid">
       <div class="step"><div class="num">01</div><h3>Eliges tu OceanCare</h3><p>Bloqueador facial mineral SPF 45+ con color, a S/95.</p></div>
-      <div class="step"><div class="num">02</div><h3>Pagas seguro</h3><p>Con tarjeta o Yape/Plin, en segundos.</p></div>
+      <div class="step"><div class="num">02</div><h3>Pagas seguro</h3><p>Con tarjeta o Yape, en segundos.</p></div>
       <div class="step"><div class="num">03</div><h3>Te llega a casa</h3><p>Envío gratis de lanzamiento a todo el Perú.</p></div>
     </div>
   </div>
@@ -338,7 +401,7 @@
   <div class="reveal">
     <h2>Preguntas</h2>
     <details><summary>¿Cuánto cuesta?</summary><p><b>S/95</b>, con <b>envío gratis de lanzamiento</b> a todo el Perú.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Pago seguro con tarjeta de crédito/débito o <b>Yape/Plin</b>.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Pago seguro con tarjeta de crédito/débito o <b>Yape</b>, directo en la web con Culqi.</p></details>
     <details><summary>¿Es para mí si no surfeo?</summary><p>Totalmente. OceanCare nació en la costa, pero es protección solar diaria con color para tu rostro — en la playa, en la ciudad o antes de entrenar.</p></details>
     <details><summary>¿Es para el rostro?</summary><p>Sí, es un bloqueador facial. Se aplica con los dedos como un bálsamo y deja un velo de color parejo en tu cara.</p></details>
     <details><summary>¿Sirve para surfear o hacer deporte?</summary><p>Para eso nació. Protección facial mineral para el mar, el sol y el movimiento — surf, running, lo que hagas bajo el sol.</p></details>
@@ -354,7 +417,7 @@
     <h2>Protégete del sol,<br>sin <em>esconderte.</em></h2>
     <p>Tres peruanos, una obsesión: proteger y nutrir tu piel del sol — en el agua, el deporte y el día a día.</p>
     <div class="signup" style="justify-content:center;">
-      <a href="#" class="btn" onclick="return comprar(event)">Comprar — S/95</a>
+      <a href="#" class="btn" onclick="return agregarYAbrir(event)">Agregar al carrito — S/95</a>
     </div>
   </div>
 </section>
@@ -369,15 +432,235 @@
   </div>
 </footer>
 
+<!-- CARRITO: overlay + drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="cerrarCarrito()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="cart-head">
+    <h3 id="cartTitle">Tu carrito</h3>
+    <button class="cart-close" onclick="cerrarCarrito()" aria-label="Cerrar">×</button>
+  </div>
+  <div class="cart-body">
+    <!-- paso 1: items -->
+    <div class="cart-step-items" id="stepItems">
+      <div id="cartItems"></div>
+    </div>
+    <!-- paso 2: datos de envío -->
+    <form class="ship-form" id="shipForm" onsubmit="return pagarAhora(event)">
+      <label for="shNombre">Nombre completo *</label>
+      <input id="shNombre" type="text" required autocomplete="name" placeholder="Ej. Alejandra Torres" />
+      <label for="shEmail">Correo *</label>
+      <input id="shEmail" type="email" required autocomplete="email" placeholder="tu@correo.com" />
+      <label for="shTelefono">Celular *</label>
+      <input id="shTelefono" type="tel" required autocomplete="tel" placeholder="Ej. 987654321" pattern="[0-9]{9}" />
+      <label for="shDireccion">Dirección de envío *</label>
+      <input id="shDireccion" type="text" required autocomplete="street-address" placeholder="Calle, número, dpto." />
+      <label for="shDistrito">Distrito *</label>
+      <input id="shDistrito" type="text" required placeholder="Ej. Miraflores" />
+      <label for="shCiudad">Ciudad *</label>
+      <input id="shCiudad" type="text" required value="Lima" />
+      <label for="shReferencia">Referencia (opcional)</label>
+      <input id="shReferencia" type="text" placeholder="Ej. Edificio azul, portería" />
+      <button type="button" class="ship-back" onclick="volverAlCarrito()">← Volver al carrito</button>
+    </form>
+    <div class="cart-error" id="cartError"></div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">S/0</span></div>
+    <div class="cart-row"><span>Envío</span><span class="free" id="cartShipping">Gratis</span></div>
+    <div class="cart-row total"><span>Total</span><span id="cartTotal">S/0</span></div>
+    <button class="btn" id="cartCta" onclick="continuarCompra()">Continuar</button>
+  </div>
+</aside>
+
+<!-- CONFIRMACIÓN DE PEDIDO -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="mark">◇</div>
+    <h2>Pedido <em style="font-style:italic;color:var(--ocean);">confirmado.</em></h2>
+    <p>Gracias por tu compra. Te llegará un correo de confirmación y te contactaremos para coordinar la entrega.</p>
+    <p><b>Envío gratis</b> · Lima 1-2 días · provincias 3-6 días.</p>
+    <p class="order-id" id="orderId"></p>
+    <button class="btn" onclick="cerrarExito()">Seguir navegando</button>
+  </div>
+</div>
+
 <script>
-  // scroll reveal
+  // ── scroll reveal ─────────────────────────────────────
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  // hero load reveal
   window.addEventListener('load',()=>document.querySelector('.hero-copy').style.opacity=1);
-  // Pega aquí tu link de pago de Culqi cuando lo tengas:
-  const CHECKOUT_URL = "https://express.culqi.com/pago/3634BCCCCE";
-  function comprar(e){ e.preventDefault(); if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; } else { alert('Pago en camino 🌊\\n\\n[Pendiente: conectar el link de pago de Culqi]'); } return false; }
+
+  // ── CONFIG PAGO ───────────────────────────────────────
+  // TEST: llave pública sandbox de la documentación de Culqi.
+  // PRODUCCIÓN: reemplazar por tu pk_live_ (y configurar CULQI_SECRET_KEY en Vercel).
+  const CULQI_PUBLIC_KEY = 'pk_test_vzMuTHoueOMlgUPj';
+
+  // ── CATÁLOGO ──────────────────────────────────────────
+  let CATALOG=null;
+  fetch('/productos.json').then(r=>r.json()).then(c=>{CATALOG=c;renderCart();}).catch(()=>{});
+
+  // ── ESTADO CARRITO (localStorage) ─────────────────────
+  let cart=[];
+  try{cart=JSON.parse(localStorage.getItem('oc_cart')||'[]');}catch(_){cart=[];}
+  function saveCart(){localStorage.setItem('oc_cart',JSON.stringify(cart));updateBadge();}
+  function updateBadge(){const n=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cartBadge').textContent=n;}
+
+  function findProduct(id){return CATALOG&&CATALOG.products.find(p=>p.id===id&&p.active);}
+  function addToCart(id,qty=1){
+    const p=findProduct(id);if(!p)return;
+    const line=cart.find(i=>i.id===id);
+    const max=p.maxQty||10;
+    if(line){line.qty=Math.min(line.qty+qty,max);}else{cart.push({id,qty:Math.min(qty,max)});}
+    saveCart();renderCart();
+  }
+  function setQty(id,qty){
+    const p=findProduct(id);if(!p)return;
+    const line=cart.find(i=>i.id===id);if(!line)return;
+    line.qty=Math.max(1,Math.min(qty,p.maxQty||10));
+    saveCart();renderCart();
+  }
+  function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
+  function cartAmount(){ // céntimos
+    if(!CATALOG)return 0;
+    let t=cart.reduce((s,i)=>{const p=findProduct(i.id);return p?s+p.price*i.qty:s;},0);
+    if(t>0)t+=CATALOG.shipping.cost;
+    return t;
+  }
+  const fmt=c=>'S/'+(c/100).toFixed(2).replace(/\.00$/,'');
+
+  // ── RENDER ────────────────────────────────────────────
+  function renderCart(){
+    updateBadge();
+    const box=document.getElementById('cartItems');
+    if(!CATALOG){box.innerHTML='';return;}
+    if(cart.length===0){
+      box.innerHTML='<p class="cart-empty">Tu carrito está vacío.<br>El sol no espera 🌊</p>';
+    }else{
+      box.innerHTML=cart.map(i=>{
+        const p=findProduct(i.id);if(!p)return '';
+        return `<div class="cart-item">
+          <img src="${p.image}" alt="" />
+          <div class="ci-info">
+            <div class="ci-name">${p.shortName}</div>
+            <div class="ci-price">${fmt(p.price)} c/u</div>
+            <div class="ci-controls">
+              <button class="qty-btn" onclick="setQty('${p.id}',${i.qty-1})" aria-label="Menos">−</button>
+              <span class="qty-num">${i.qty}</span>
+              <button class="qty-btn" onclick="setQty('${p.id}',${i.qty+1})" aria-label="Más">+</button>
+              <button class="ci-remove" onclick="removeItem('${p.id}')">Quitar</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const sub=cart.reduce((s,i)=>{const p=findProduct(i.id);return p?s+p.price*i.qty:s;},0);
+    document.getElementById('cartSubtotal').textContent=fmt(sub);
+    document.getElementById('cartShipping').textContent=CATALOG.shipping.cost===0?'Gratis':fmt(CATALOG.shipping.cost);
+    document.getElementById('cartTotal').textContent=fmt(cartAmount());
+    document.getElementById('cartCta').style.display=cart.length===0?'none':'block';
+  }
+
+  // ── DRAWER UI ─────────────────────────────────────────
+  function abrirCarrito(e){if(e)e.preventDefault();renderCart();volverAlCarrito();
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');return false;}
+  function cerrarCarrito(){
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');}
+  function agregarYAbrir(e){if(e)e.preventDefault();addToCart('bloqueador-50g',1);abrirCarrito();return false;}
+  function continuarCompra(){
+    if(cart.length===0)return;
+    hideError();
+    document.getElementById('stepItems').classList.add('hide');
+    document.getElementById('shipForm').classList.add('show');
+    document.getElementById('cartTitle').textContent='Datos de envío';
+    document.getElementById('cartCta').textContent='Pagar '+fmt(cartAmount());
+    document.getElementById('cartCta').onclick=()=>document.getElementById('shipForm').requestSubmit();
+  }
+  function volverAlCarrito(){
+    hideError();
+    document.getElementById('stepItems').classList.remove('hide');
+    document.getElementById('shipForm').classList.remove('show');
+    document.getElementById('cartTitle').textContent='Tu carrito';
+    const cta=document.getElementById('cartCta');
+    cta.textContent='Continuar';cta.onclick=continuarCompra;cta.disabled=false;
+  }
+  function showError(msg){const el=document.getElementById('cartError');el.textContent=msg;el.classList.add('show');}
+  function hideError(){document.getElementById('cartError').classList.remove('show');}
+
+  // ── CULQI 3DS deviceId (mejora aprobación antifraude) ─
+  let culqiDeviceId=null;
+  window.addEventListener('load',()=>{
+    try{
+      if(window.Culqi3DS){Culqi3DS.publicKey=CULQI_PUBLIC_KEY;
+        Culqi3DS.generateDevice().then(id=>{culqiDeviceId=id;}).catch(()=>{});}
+    }catch(_){}
+  });
+
+  // ── FLUJO DE PAGO ─────────────────────────────────────
+  let pendingCustomer=null;
+  function pagarAhora(e){
+    e.preventDefault();hideError();
+    if(!window.Culqi){showError('El módulo de pago aún está cargando. Intenta en 2 segundos.');return false;}
+    pendingCustomer={
+      nombre:document.getElementById('shNombre').value,
+      telefono:document.getElementById('shTelefono').value,
+      direccion:document.getElementById('shDireccion').value,
+      distrito:document.getElementById('shDistrito').value,
+      ciudad:document.getElementById('shCiudad').value,
+      referencia:document.getElementById('shReferencia').value
+    };
+    const email=document.getElementById('shEmail').value;
+    pendingCustomer.email=email;
+    Culqi.publicKey=CULQI_PUBLIC_KEY;
+    Culqi.settings({title:'OceanCare',currency:'PEN',amount:cartAmount()});
+    Culqi.options({lang:'es',installments:false,
+      paymentMethods:{tarjeta:true,yape:true},
+      style:{bannerColor:'#A8512B',buttonBackground:'#A8512B'}});
+    Culqi.open();
+    return false;
+  }
+
+  // callback global que Culqi Checkout invoca tras tokenizar
+  window.culqi=async function(){
+    if(Culqi.token){
+      const token=Culqi.token.id;
+      const email=(Culqi.token.email||pendingCustomer.email);
+      Culqi.close();
+      await procesarCargo(token,email);
+    }else if(Culqi.error){
+      Culqi.close();
+      showError(Culqi.error.user_message||'No se pudo procesar el pago. Inténtalo de nuevo.');
+    }
+  };
+
+  async function procesarCargo(token,email){
+    const cta=document.getElementById('cartCta');
+    cta.disabled=true;cta.textContent='Procesando pago…';
+    try{
+      const res=await fetch('/api/charge',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({token,email,items:cart,customer:pendingCustomer,deviceId:culqiDeviceId})
+      });
+      const data=await res.json();
+      if(data.ok){
+        cart=[];saveCart();
+        cerrarCarrito();
+        document.getElementById('orderId').textContent='Nº de operación: '+data.chargeId+(data.testMode?' · MODO PRUEBA':'');
+        document.getElementById('successOverlay').classList.add('show');
+        volverAlCarrito();
+      }else{
+        showError(data.error+(data.needs3DS?' Si tu banco pide verificación adicional, intenta con otra tarjeta o escríbenos.':''));
+        cta.disabled=false;cta.textContent='Pagar '+fmt(cartAmount());
+      }
+    }catch(_){
+      showError('Error de conexión. Revisa tu internet e inténtalo de nuevo.');
+      cta.disabled=false;cta.textContent='Pagar '+fmt(cartAmount());
+    }
+  }
+  function cerrarExito(){document.getElementById('successOverlay').classList.remove('show');}
+
+  renderCart();
 </script>
 </body>
 </html>
