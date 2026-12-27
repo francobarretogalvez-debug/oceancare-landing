@@ -30,6 +30,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;fo
   background:#fff;border:1px solid #8d8578;border-radius:8px;padding:12px 14px;min-height:46px;}
 textarea{min-height:120px;resize:vertical;}
 :focus-visible{outline:3px solid var(--ocean);outline-offset:2px;}
+#paso-listo:focus{outline:none;} /* recibe el foco para lectores de pantalla, sin marco visible */
 .op{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15.5px;cursor:pointer;}
 .op input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ocean);}
 .trampa{position:absolute;left:-9999px;}
