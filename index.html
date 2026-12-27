@@ -185,6 +185,14 @@
   footer .wrap{display:flex;flex-direction:column;gap:20px;}
   .foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .foot-top .logo{color:var(--bone);}
+  .foot-libro{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--bone);color:var(--ink);
+    border-radius:8px;padding:12px 18px;font-size:15px;font-weight:600;text-decoration:none;}
+  .foot-libro:hover{background:var(--sand);}
+  .empresa{font-size:14px;line-height:1.7;color:rgba(242,237,228,.85);}
+  .empresa a{color:inherit;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;}
+  .foot-links a{color:var(--bone);padding:6px 0;}
+  .falta{background:#FFE1A8;color:#5a3600;padding:1px 7px;border-radius:4px;font-weight:600;}
   .legal{font-size:11.5px;line-height:1.7;color:rgba(242,237,228,.42);max-width:80ch;font-weight:300;}
 
   @media(max-width:860px){
@@ -365,6 +373,13 @@
       <div class="logo">OCEAN<span style="color:var(--sand)">CARE</span></div>
       <div style="letter-spacing:.14em;text-transform:uppercase;">Protege · da color · nutre · Lima, Perú</div>
     </div>
+    <a class="foot-libro" href="libro-de-reclamaciones.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.500-.5 7 0 9 1.500 2-1.500 5.500-2 9-1.500V5c-3.500-.5-7 0-9 1.500zM12 6.500V20"/></svg>
+      Libro de Reclamaciones
+    </a>
+    <p class="empresa"><span data-e="razonSocial">MAREA BRANDS S.A.C.</span> · RUC <span data-e="ruc">20615716261</span> · <span data-e="direccion"></span><br>
+      Correo: <span data-e="correo"></span> · Instagram: <a href="https://www.instagram.com/oceancare.pe/">@oceancare.pe</a></p>
+    <div class="foot-links"><a href="cambios-y-envios.html">Cambios y envíos</a><a href="privacidad.html">Privacidad</a></div>
     <p class="legal">Uso complementario a otras medidas de protección solar (sombra, ropa, evitar la exposición en horas pico). OceanCare es un producto cosmético con registro sanitario; SPF 45+ testeado. Fabricado por Corporación YO SAC, Lima – Perú. © 2026 OceanCare. Todos los derechos reservados.</p>
   </div>
 </footer>
@@ -379,5 +394,7 @@
   const CHECKOUT_URL = "https://express.culqi.com/pago/3634BCCCCE";
   function comprar(e){ e.preventDefault(); if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; } else { alert('Pago en camino 🌊\\n\\n[Pendiente: conectar el link de pago de Culqi]'); } return false; }
 </script>
+<script src="config.js"></script>
+<script src="legal.js"></script>
 </body>
 </html>
