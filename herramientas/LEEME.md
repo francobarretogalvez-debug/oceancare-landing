@@ -4,10 +4,10 @@ El formulario de la web envía cada hoja a un script de Google. El script le pon
 hoja de cálculo privada y manda la copia al consumidor y a la empresa. No cuesta nada.
 
 1. Entra a <https://script.google.com> con la cuenta de Google que recibirá los reclamos y crea un proyecto nuevo.
-2. Pega todo el contenido de `libro-reclamaciones.gs` y completa `direccion` y `correo` arriba.
+2. Pega todo el contenido de `libro-reclamaciones.gs` y completa `correo` arriba.
 3. Elige la función `instalar` y pulsa **Ejecutar**. Google pide permiso para crear la hoja de cálculo y enviar correos.
 4. **Implementar > Nueva implementación > Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier usuario**.
-5. Copia la URL que termina en `/exec` y ponla en `config.js`, en `libroEndpoint`, junto con `direccion` y `correo`.
+5. Copia la URL que termina en `/exec` y ponla en `config.js`, en `libroEndpoint`, junto con `correo`.
 6. Envía una hoja de prueba y revisa que llegue la copia al correo y la fila a la hoja de cálculo.
 
 ## Cada vez que llegue un reclamo

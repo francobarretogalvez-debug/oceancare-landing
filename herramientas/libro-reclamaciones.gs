@@ -8,7 +8,7 @@
 var EMPRESA = {
   razonSocial: 'MAREA BRANDS S.A.C.',
   ruc: '20615716261',
-  direccion: '',   // POR COMPLETAR, igual que en config.js
+  direccion: 'Av. Monterrico Chico 464, Urb. Santa Teresa, Santiago de Surco, Lima', // igual que en config.js
   correo: ''       // POR COMPLETAR: recibe cada reclamo y es a donde responde el consumidor
 };
 var CODIGO = 'WEB-01';           // código de identificación de este libro
