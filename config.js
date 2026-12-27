@@ -10,5 +10,5 @@ window.OCEANCARE = {
   instagram: 'oceancare.pe',
   // URL que da Google Apps Script al publicar herramientas/libro-reclamaciones.gs
   // (termina en /exec). Sin ella, el libro de reclamaciones no recibe nada.
-  libroEndpoint: ''
+  libroEndpoint: 'https://script.google.com/macros/s/AKfycbx1ohim_x13PaOC5yDBoqJtyjzsgaDcjIeDx6UpiPZiqKHXDKbK-lMrLnt0a0UMU2XK/exec'
 };
