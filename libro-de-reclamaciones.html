@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Libro de Reclamaciones — OceanCare</title>
+<meta name="description" content="Libro de Reclamaciones virtual de OceanCare. Registra tu reclamo o queja y recibe una copia en tu correo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="index.html" aria-label="OceanCare, ir al inicio"><img src="oceancare-logo.png" alt="OceanCare" /></a>
+  <a class="back" href="index.html">Volver a la tienda</a>
+</div></header>
+<main>
+<section id="paso-form">
+<h1>Libro de Reclamaciones</h1>
+<p class="lede">Registra aquí tu reclamo o queja. Te llega una copia al correo y te respondemos en un máximo de 15 días hábiles.</p>
+<p><b>Proveedor:</b> <span data-e="razonSocial">MAREA BRANDS S.A.C.</span> · RUC <span data-e="ruc">20615716261</span><br><b>Dirección:</b> <span data-e="direccion">Av. Monterrico Chico 464, Urb. Santa Teresa, Santiago de Surco, Lima</span></p>
+<div class="aviso" id="sin-servicio" hidden>El registro en línea todavía no está activo. Escríbenos por Instagram a <a href="https://www.instagram.com/oceancare.pe/">@oceancare.pe</a>.</div>
+
+<form id="libro" novalidate>
+  <fieldset><legend>1. Tus datos</legend><div class="grid">
+    <div class="full"><label class="f" for="nombre">Nombre completo</label><input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="120" required /></div>
+    <div><label class="f" for="tipoDoc">Documento</label><select id="tipoDoc" name="tipoDoc"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select></div>
+    <div><label class="f" for="numDoc">Número de documento</label><input type="text" id="numDoc" name="numDoc" maxlength="20" required /></div>
+    <div><label class="f" for="correo">Correo</label><input type="email" id="correo" name="correo" autocomplete="email" maxlength="120" required /></div>
+    <div><label class="f" for="telefono">Teléfono <small>(opcional)</small></label><input type="tel" id="telefono" name="telefono" autocomplete="tel" maxlength="20" /></div>
+    <div class="full"><label class="f" for="domicilio">Domicilio <small id="dom-nota">(opcional)</small></label><input type="text" id="domicilio" name="domicilio" autocomplete="street-address" maxlength="200" /></div>
+    <label class="op full"><input type="checkbox" id="menor" name="menor" /> <span>Quien reclama es menor de edad</span></label>
+    <div class="full" id="caja-apoderado" hidden><label class="f" for="apoderado">Madre, padre o representante <small>(nombre, domicilio, teléfono y correo)</small></label><input type="text" id="apoderado" name="apoderado" maxlength="300" /></div>
+  </div></fieldset>
+
+  <fieldset><legend>2. Lo que compraste</legend><div class="grid">
+    <div><label class="f" for="bien">Es un</label><select id="bien" name="bien"><option>Producto</option><option>Servicio</option></select></div>
+    <div><label class="f" for="monto">Monto en soles <small>(opcional)</small></label><input type="text" id="monto" name="monto" inputmode="decimal" maxlength="12" /></div>
+    <div class="full"><label class="f" for="descripcion">Descripción <small>(producto, fecha o número de pedido)</small></label><input type="text" id="descripcion" name="descripcion" maxlength="300" required /></div>
+  </div></fieldset>
+
+  <fieldset><legend>3. Tu reclamo o queja</legend>
+    <label class="op"><input type="radio" name="tipo" id="tipo-reclamo" value="Reclamo" required /> <span><b>Reclamo:</b> no estás conforme con el producto o servicio.</span></label>
+    <label class="op"><input type="radio" name="tipo" id="tipo-queja" value="Queja" /> <span><b>Queja:</b> tu malestar no es por el producto, sino por la atención recibida.</span></label>
+    <div style="margin-top:14px"><label class="f" for="detalle">¿Qué pasó?</label><textarea id="detalle" name="detalle" maxlength="3000" required></textarea></div>
+    <div style="margin-top:14px"><label class="f" for="pedido">¿Qué pides?</label><textarea id="pedido" name="pedido" maxlength="1500" required></textarea></div>
+    <div style="margin-top:14px"><label class="f" for="respuesta">¿Cómo quieres recibir la respuesta?</label><select id="respuesta" name="respuesta"><option value="Correo">Por correo electrónico</option><option value="Carta">Por carta a mi domicilio</option></select></div>
+  </fieldset>
+
+  <div class="trampa" aria-hidden="true"><label>No llenar <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="op"><input type="checkbox" id="conforme" name="conforme" required /> <span>Estoy conforme con lo que escribí en esta hoja.</span></label>
+  <p style="font-size:14.5px">Usamos tus datos solo para registrar y responder tu reclamo. Más en <a href="privacidad.html">Privacidad</a>.</p>
+  <div class="aviso" id="error" role="alert" hidden></div>
+  <button class="btn" id="enviar" type="submit">Enviar hoja de reclamación</button>
+</form>
+<p style="font-size:14px;margin-top:26px">Presentar un reclamo aquí no te impide acudir a otras vías de solución de controversias ni es requisito previo para denunciar ante el Indecopi.</p>
+</section>
+
+<section id="paso-listo" hidden tabindex="-1">
+  <div class="no-print">
+    <h1>Hoja registrada</h1>
+    <p class="lede" id="msg-correo"></p>
+    <div class="acciones"><button class="btn" id="imprimir" type="button">Imprimir o guardar en PDF</button><a class="btn sec" style="text-decoration:none" href="index.html">Volver a la tienda</a></div>
+  </div>
+  <div class="hoja" id="hoja"></div>
+</section>
+</main>
+<footer><div class="in">
+  <a class="libro" href="libro-de-reclamaciones.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.500-.5 7 0 9 1.500 2-1.500 5.500-2 9-1.500V5c-3.500-.5-7 0-9 1.500zM12 6.500V20"/></svg> Libro de Reclamaciones</a>
+  <p><span data-e="razonSocial">MAREA BRANDS S.A.C.</span> · RUC <span data-e="ruc">20615716261</span></p>
+  <p>Correo: <span data-e="correo">oceancareperu@gmail.com</span> · Instagram: <a href="https://www.instagram.com/oceancare.pe/">@oceancare.pe</a></p>
+  <a href="cambios-y-envios.html">Cambios y envíos</a>
+  <a href="privacidad.html">Privacidad</a>
+</div></footer>
+<script src="config.js"></script>
+<script src="legal.js"></script>
+<script src="libro.js"></script>
+</body>
+</html>

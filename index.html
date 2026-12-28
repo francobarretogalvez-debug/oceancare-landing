@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>OceanCare — La mejor protección se ve | Bloqueador facial mineral SPF 45+</title>
-<meta name="description" content="Bloqueador facial mineral SPF 45+ con color, hecho en Perú. Protección para tu rostro en el mar, el deporte y el sol. Con cacao peruano. Compra online con envío gratis de lanzamiento." />
+<meta name="description" content="Bloqueador facial mineral SPF 45+ con color, hecho en Perú. Protección para tu rostro en el mar, el deporte y el sol. Con cacao peruano. Compra online con envío gratis a todo el Perú." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="OceanCare — La mejor protección se ve" />
-<meta property="og:description" content="Bloqueador facial mineral SPF 45+ con color, hecho en Perú. Para el mar, el deporte y el sol. Compra online · envío gratis de lanzamiento." />
+<meta property="og:description" content="Bloqueador facial mineral SPF 45+ con color, hecho en Perú. Para el mar, el deporte y el sol. Compra online · envío gratis a todo el Perú." />
 <meta property="og:image" content="https://oceancare-web.vercel.app/oceancare-active-surfer.png" />
 <meta property="og:url" content="https://oceancare-web.vercel.app" />
 <meta property="og:site_name" content="OceanCare" />
@@ -185,7 +185,75 @@
   footer .wrap{display:flex;flex-direction:column;gap:20px;}
   .foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .foot-top .logo{color:var(--bone);}
+  .foot-libro{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--bone);color:var(--ink);
+    border-radius:8px;padding:12px 18px;font-size:15px;font-weight:600;text-decoration:none;}
+  .foot-libro:hover{background:var(--sand);}
+  .empresa{font-size:14px;line-height:1.7;color:rgba(242,237,228,.85);}
+  .empresa a{color:inherit;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;}
+  .foot-links a{color:var(--bone);padding:6px 0;}
+  .falta{background:#FFE1A8;color:#5a3600;padding:1px 7px;border-radius:4px;font-weight:600;}
   .legal{font-size:11.5px;line-height:1.7;color:rgba(242,237,228,.42);max-width:80ch;font-weight:300;}
+
+  /* ── carrito ─────────────────────────────── */
+  .cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+    border-radius:20px;background:var(--ocean);color:var(--bone);font-size:11px;font-weight:600;
+    margin-left:8px;padding:0 6px;vertical-align:middle;}
+  .cart-overlay{position:fixed;inset:0;background:rgba(26,26,26,.45);z-index:200;opacity:0;
+    pointer-events:none;transition:.35s;}
+  .cart-overlay.open{opacity:1;pointer-events:auto;}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bone);
+    z-index:201;transform:translateX(100%);transition:.45s cubic-bezier(.16,1,.3,1);
+    display:flex;flex-direction:column;border-left:1px solid rgba(26,26,26,.1);}
+  .cart-drawer.open{transform:none;}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;
+    border-bottom:1px solid rgba(26,26,26,.1);}
+  .cart-head h3{font-family:var(--serif);font-weight:400;font-size:22px;}
+  .cart-close{background:none;min-width:44px;min-height:44px;border:none;font-family:var(--serif);font-size:28px;cursor:pointer;
+    color:var(--ink);line-height:1;padding:4px 8px;}
+  .cart-body{flex:1;overflow-y:auto;padding:20px 26px;}
+  .cart-empty{text-align:center;color:#777;font-weight:300;padding:60px 0;font-size:15px;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(26,26,26,.08);}
+  .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:4px;flex-shrink:0;}
+  .ci-info{flex:1;min-width:0;}
+  .ci-name{font-size:14px;font-weight:500;line-height:1.35;}
+  .ci-price{font-size:13px;color:#6a6a6a;margin-top:2px;}
+  .ci-controls{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .qty-btn{width:36px;height:36px;border:1px solid rgba(26,26,26,.25);background:transparent;
+    border-radius:50%;cursor:pointer;font-size:15px;line-height:1;color:var(--ink);transition:.25s;}
+  .qty-btn:hover{border-color:var(--ocean);color:var(--ocean);}
+  .qty-num{font-size:14px;font-weight:600;min-width:20px;text-align:center;}
+  .ci-remove{background:none;border:none;padding:8px 0;font-size:13px;color:#666;cursor:pointer;
+    text-decoration:underline;margin-left:auto;}
+  .ci-remove:hover{color:var(--ocean);}
+  .cart-foot{border-top:1px solid rgba(26,26,26,.1);padding:20px 26px 26px;}
+  .cart-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#555;}
+  .cart-row.total{font-size:18px;font-weight:600;color:var(--ink);padding-top:10px;}
+  .cart-row .free{color:var(--ocean);font-weight:600;}
+  .cart-foot .btn{width:100%;margin-top:16px;}
+  .cart-error{background:rgba(168,81,43,.08);border:1px solid rgba(168,81,43,.4);color:#7a3417;
+    font-size:14px;line-height:1.5;padding:12px 16px;border-radius:8px;margin-top:14px;}
+  .cart-prueba{background:#FFE1A8;color:#5a3600;font-size:13.5px;padding:10px 14px;border-radius:8px;margin-bottom:10px;}
+  /* form envío dentro del drawer */
+  .ship-form label{display:block;font-size:14px;font-weight:600;color:#3a3a3a;margin:14px 0 6px;}
+  .ship-form label small{font-weight:400;color:#6a6a6a;}
+  .ship-nota{font-size:13px;color:#555;margin-top:16px;line-height:1.5;}
+  .ship-nota a{color:var(--ocean);}
+  .ship-form input{width:100%;border:1px solid rgba(26,26,26,.25);background:transparent;
+    border-radius:10px;padding:12px 16px;font-family:var(--sans);font-size:16px;color:var(--ink);}
+  .ship-form input:focus-visible,.cart-drawer button:focus-visible,.success-card button:focus-visible{outline:3px solid var(--ocean);outline-offset:2px;}
+  #cartTitle:focus,#okTitulo:focus{outline:none;}
+  .ship-back{background:none;border:none;padding:8px 0;font-size:14px;color:#555;cursor:pointer;
+    text-decoration:underline;margin-top:12px;display:block;}
+  /* success overlay */
+  .success-overlay{position:fixed;inset:0;background:rgba(242,237,228,.97);z-index:300;display:flex;
+    align-items:center;justify-content:center;padding:24px;overflow:auto;}
+  .success-overlay[hidden],.cart-drawer [hidden]{display:none;}
+  .success-card{max-width:480px;text-align:center;}
+  .success-card .mark{font-family:var(--serif);font-size:60px;color:var(--ocean);line-height:1;}
+  .success-card h2{font-size:clamp(30px,5vw,44px);margin:18px 0 14px;}
+  .success-card p{font-size:15.5px;font-weight:300;color:#444;margin-bottom:8px;}
+  .success-card .order-id{font-size:13.5px;color:#555;margin:14px 0 26px;}
 
   @media(max-width:860px){
     .hero .wrap,.ritual .wrap,.founders .wrap{grid-template-columns:1fr;gap:40px;}
@@ -210,7 +278,7 @@
       <li><a href="#founders">Historia</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#comprar" class="nav-cta">Comprar</a>
+    <a href="#comprar" class="nav-cta" data-carrito="abrir">Comprar</a>
   </div>
 </nav>
 
@@ -218,24 +286,24 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="eyebrow">Bloqueador facial mineral SPF 45+ · Para el agua y el sol · Hecho en Perú</div>
+      <div class="eyebrow">Bloqueador facial mineral SPF 45+ · Para el deporte y el sol · Hecho en Perú</div>
       <h1>La mejor protección<br>se <em>ve.</em></h1>
       <p class="lede">Bloqueador facial 100% mineral SPF 45+ con color. Protege e hidrata tu piel en el mar, el deporte y el sol — para todos los que viven al aire libre. Con cacao peruano.</p>
       <div class="signup" id="comprar">
-        <a href="#" class="btn" onclick="return comprar(event)">Comprar — S/95</a>
+        <a href="https://express.culqi.com/pago/3634BCCCCE" class="btn" data-carrito="agregar">Comprar — S/95</a>
       </div>
-      <p class="microcopy"><b>Envío gratis</b> de lanzamiento · Pagas con tarjeta o <b>Yape/Plin</b> · Hecho en Perú.</p>
+      <p class="microcopy"><b>Envío gratis</b> a todo el Perú · Pagas con tarjeta o <b>Yape</b> · Hecho en Perú.</p>
     </div>
     <div class="hero-img">
       <img src="oceancare-hero-logo2.png" alt="OceanCare bloqueador mineral con envase de bambú y logo OCEAN sobre piedra volcánica en la costa peruana" />
-      <div class="hero-tag">Envío gratis de lanzamiento</div>
+      <div class="hero-tag">Envío gratis a todo el Perú</div>
     </div>
   </div>
 </header>
 
 <!-- TRUST -->
 <section class="trust"><div class="wrap">
-  <span>SPF 45+ <b>testeado</b></span>
+  <span><b>SPF 45+</b></span>
   <span>Filtro <b>100% mineral</b></span>
   <span><b>Registro sanitario</b></span>
   <span>Hecho en <b>Perú</b></span>
@@ -262,7 +330,7 @@
     <h2>Mineral, con color,<br>con <em>cacao peruano.</em></h2>
     <p>Protege con filtro 100% mineral —óxido de zinc y titanio, sin filtros químicos como oxibenzona u octinoxato— y nutre con una mezcla de manteca de cacao peruano, aceite de coco, karité, almendras y vitamina E. Protección y cuidado de la piel en un solo paso.</p>
     <div class="pills">
-      <span class="pill">SPF 45+ testeado</span>
+      <span class="pill">SPF 45+</span>
       <span class="pill">Filtro 100% mineral</span>
       <span class="pill">Sin filtros químicos</span>
       <span class="pill">Con cacao peruano</span>
@@ -276,12 +344,12 @@
 <section class="benefits-band pad">
   <div class="wrap reveal">
     <div class="eyebrow" style="text-align:center;">Por qué funciona</div>
-    <h2 style="text-align:center;font-size:clamp(30px,4vw,46px);font-family:var(--serif);font-weight:300;line-height:1.05;margin:14px 0 46px;">Hecho para el agua, <em style="font-style:italic;color:var(--ocean);">el sol y el deporte.</em></h2>
+    <h2 style="text-align:center;font-size:clamp(30px,4vw,46px);font-family:var(--serif);font-weight:300;line-height:1.05;margin:14px 0 46px;">Hecho para <em style="font-style:italic;color:var(--ocean);">el sol y el deporte.</em></h2>
     <div class="bgrid">
-      <div class="benefit"><h3>SPF 45+ mineral</h3><p>Filtro físico de óxido de zinc y titanio. Amplio espectro, testeado.</p></div>
-      <div class="benefit"><h3>Para el agua y el sudor</h3><p>Pensado para el mar, el surf y el deporte bajo el sol.</p></div>
+      <div class="benefit"><h3>SPF 45+ mineral</h3><p>Filtro físico de óxido de zinc y titanio. Amplio espectro.</p></div>
+      <div class="benefit"><h3>Con color</h3><p>Tono beige que da cobertura, como una capa liviana, mientras te protege.</p></div>
       <div class="benefit"><h3>Hidrata tu piel</h3><p>Cacao peruano, coco, karité y vitamina E que nutren mientras te proteges.</p></div>
-      <div class="benefit"><h3>No arde los ojos</h3><p>Filtro 100% mineral, suave — incluso entrenando o dentro del agua.</p></div>
+      <div class="benefit"><h3>Fácil de aplicar</h3><p>Se aplica con los dedos, como un bálsamo, y deja un velo parejo en tu cara.</p></div>
     </div>
   </div>
 </section>
@@ -298,9 +366,9 @@
       <p style="font-weight:300;color:#3a3a3a;max-width:42ch;">Bloqueador facial mineral peruano, hecho para hombres y mujeres que viven al aire libre. Esto recibes:</p>
       <ul class="benefits">
         <li><span class="mark">◇</span><span><b>Protección + color + cuidado</b> en un solo paso (SPF 45+ mineral).</span></li>
-        <li><span class="mark">◇</span><span><b>Envío gratis</b> de lanzamiento a todo el Perú.</span></li>
-        <li><span class="mark">◇</span><span>Pago seguro con <b>tarjeta o Yape/Plin</b>.</span></li>
-        <li><span class="mark">◇</span><span>SPF 45+ testeado, con <b>registro sanitario</b>.</span></li>
+        <li><span class="mark">◇</span><span><b>Envío gratis</b> a todo el Perú.</span></li>
+        <li><span class="mark">◇</span><span>Pago seguro con <b>tarjeta o Yape</b>.</span></li>
+        <li><span class="mark">◇</span><span>SPF 45+, con <b>registro sanitario</b>.</span></li>
         <li><span class="mark">◇</span><span>Hecho en Perú con <b>cacao peruano</b>, coco y karité.</span></li>
       </ul>
     </div>
@@ -327,8 +395,8 @@
     <h2>Cómo <em>funciona</em></h2>
     <div class="steps-grid">
       <div class="step"><div class="num">01</div><h3>Eliges tu OceanCare</h3><p>Bloqueador facial mineral SPF 45+ con color, a S/95.</p></div>
-      <div class="step"><div class="num">02</div><h3>Pagas seguro</h3><p>Con tarjeta o Yape/Plin, en segundos.</p></div>
-      <div class="step"><div class="num">03</div><h3>Te llega a casa</h3><p>Envío gratis de lanzamiento a todo el Perú.</p></div>
+      <div class="step"><div class="num">02</div><h3>Pagas seguro</h3><p>Con tarjeta o Yape, en segundos.</p></div>
+      <div class="step"><div class="num">03</div><h3>Te llega a casa</h3><p>Envío gratis a todo el Perú.</p></div>
     </div>
   </div>
 </section>
@@ -337,14 +405,14 @@
 <section class="faq pad">
   <div class="reveal">
     <h2>Preguntas</h2>
-    <details><summary>¿Cuánto cuesta?</summary><p><b>S/95</b>, con <b>envío gratis de lanzamiento</b> a todo el Perú.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Pago seguro con tarjeta de crédito/débito o <b>Yape/Plin</b>.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p><b>S/95</b>, con <b>envío gratis</b> a todo el Perú.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Pago seguro con tarjeta de crédito/débito o <b>Yape</b>.</p></details>
     <details><summary>¿Es para mí si no surfeo?</summary><p>Totalmente. OceanCare nació en la costa, pero es protección solar diaria con color para tu rostro — en la playa, en la ciudad o antes de entrenar.</p></details>
     <details><summary>¿Es para el rostro?</summary><p>Sí, es un bloqueador facial. Se aplica con los dedos como un bálsamo y deja un velo de color parejo en tu cara.</p></details>
     <details><summary>¿Sirve para surfear o hacer deporte?</summary><p>Para eso nació. Protección facial mineral para el mar, el sol y el movimiento — surf, running, lo que hagas bajo el sol.</p></details>
     <details><summary>¿Deja color en la piel?</summary><p>Sí, y esa es la idea. Es un bloqueador con color: deja un tono beige que da cobertura, como una capa liviana, mientras protege y nutre tu piel.</p></details>
-    <details><summary>¿Cuánta protección tiene? ¿Es mineral?</summary><p>SPF 45+, testeado. Filtro 100% mineral de óxido de zinc y titanio, sin filtros químicos como oxibenzona u octinoxato. Enriquecido con cacao peruano, coco, karité y vitamina E.</p></details>
-    <details><summary>¿Cuándo me llega?</summary><p>Despachamos en 24-72h. Envío gratis de lanzamiento: Lima en 1-2 días y provincias en 3-6 días.</p></details>
+    <details><summary>¿Cuánta protección tiene? ¿Es mineral?</summary><p>SPF 45+. Filtro 100% mineral de óxido de zinc y titanio, sin filtros químicos como oxibenzona u octinoxato. Enriquecido con cacao peruano, coco, karité y vitamina E.</p></details>
+    <details><summary>¿Cuándo me llega?</summary><p>Despachamos en 24-72h. Envío gratis: Lima en 1-2 días y provincias en 3-6 días.</p></details>
   </div>
 </section>
 
@@ -352,9 +420,9 @@
 <section class="final pad">
   <div class="wrap reveal">
     <h2>Protégete del sol,<br>sin <em>esconderte.</em></h2>
-    <p>Tres peruanos, una obsesión: proteger y nutrir tu piel del sol — en el agua, el deporte y el día a día.</p>
+    <p>Tres peruanos, una obsesión: proteger y nutrir tu piel del sol — en la playa, el deporte y el día a día.</p>
     <div class="signup" style="justify-content:center;">
-      <a href="#" class="btn" onclick="return comprar(event)">Comprar — S/95</a>
+      <a href="https://express.culqi.com/pago/3634BCCCCE" class="btn" data-carrito="agregar">Comprar — S/95</a>
     </div>
   </div>
 </section>
@@ -365,9 +433,65 @@
       <div class="logo">OCEAN<span style="color:var(--sand)">CARE</span></div>
       <div style="letter-spacing:.14em;text-transform:uppercase;">Protege · da color · nutre · Lima, Perú</div>
     </div>
-    <p class="legal">Uso complementario a otras medidas de protección solar (sombra, ropa, evitar la exposición en horas pico). OceanCare es un producto cosmético con registro sanitario; SPF 45+ testeado. Fabricado por Corporación YO SAC, Lima – Perú. © 2026 OceanCare. Todos los derechos reservados.</p>
+    <a class="foot-libro" href="libro-de-reclamaciones.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.500-.5 7 0 9 1.500 2-1.500 5.500-2 9-1.500V5c-3.500-.5-7 0-9 1.500zM12 6.500V20"/></svg>
+      Libro de Reclamaciones
+    </a>
+    <p class="empresa"><span data-e="razonSocial">MAREA BRANDS S.A.C.</span> · RUC <span data-e="ruc">20615716261</span><br>
+      Correo: <span data-e="correo">oceancareperu@gmail.com</span> · Instagram: <a href="https://www.instagram.com/oceancare.pe/">@oceancare.pe</a></p>
+    <div class="foot-links"><a href="cambios-y-envios.html">Cambios y envíos</a><a href="privacidad.html">Privacidad</a></div>
+    <p class="legal">Uso complementario a otras medidas de protección solar (sombra, ropa, evitar la exposición en horas pico). OceanCare es un producto cosmético con registro sanitario y SPF 45+. Fabricado por Corporación YLV S.A.C., Lima – Perú. © 2026 OceanCare. Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<!-- CARRITO: lo enciende carrito.js cuando el cobro está configurado -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert>
+  <div class="cart-head">
+    <h3 id="cartTitle" tabindex="-1">Tu carrito</h3>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Cerrar">×</button>
+  </div>
+  <div class="cart-body">
+    <p class="cart-prueba" id="cartPrueba" hidden>Modo de prueba: aquí no se cobra de verdad.</p>
+    <div id="stepItems"><div id="cartItems"></div></div>
+    <form class="ship-form" id="shipForm" novalidate hidden>
+      <label for="shNombre">Nombre y apellido</label>
+      <input id="shNombre" name="nombre" type="text" required maxlength="80" autocomplete="name" />
+      <label for="shEmail">Correo</label>
+      <input id="shEmail" name="correo" type="email" required maxlength="100" autocomplete="email" />
+      <label for="shTelefono">Celular</label>
+      <input id="shTelefono" name="telefono" type="tel" required maxlength="15" inputmode="tel" autocomplete="tel-national" placeholder="9 dígitos" />
+      <label for="shDireccion">Dirección de entrega</label>
+      <input id="shDireccion" name="direccion" type="text" required minlength="5" maxlength="100" autocomplete="street-address" placeholder="Calle, número y departamento" />
+      <label for="shDistrito">Distrito</label>
+      <input id="shDistrito" name="distrito" type="text" required minlength="2" maxlength="60" autocomplete="address-level3" />
+      <label for="shCiudad">Ciudad</label>
+      <input id="shCiudad" name="ciudad" type="text" required minlength="2" maxlength="30" autocomplete="address-level2" value="Lima" />
+      <label for="shReferencia">Referencia <small>(opcional)</small></label>
+      <input id="shReferencia" name="referencia" type="text" maxlength="150" placeholder="Portería, color de puerta" />
+      <p class="ship-nota">Usamos estos datos para cobrar y entregar tu pedido. Revisa <a href="cambios-y-envios.html" target="_blank" rel="noopener">Cambios y envíos</a> y <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a>.</p>
+      <button type="button" class="ship-back" id="shipBack">Volver al carrito</button>
+    </form>
+    <div class="cart-error" id="cartError" role="alert" hidden></div>
+  </div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">S/0</span></div>
+    <div class="cart-row"><span>Envío</span><span class="free" id="cartShipping">Gratis</span></div>
+    <div class="cart-row total"><span>Total</span><span id="cartTotal">S/0</span></div>
+    <button type="button" class="btn" id="cartCta">Continuar</button>
+  </div>
+</aside>
+
+<div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="okTitulo" hidden>
+  <div class="success-card">
+    <div class="mark" aria-hidden="true">◇</div>
+    <h2 id="okTitulo" tabindex="-1">Pedido <em style="font-style:italic;color:var(--ocean);">confirmado.</em></h2>
+    <p id="okTexto"></p>
+    <p>Despachamos en 24 a 72 horas. Luego llega en 1 a 2 días en Lima y en 3 a 6 días en provincias.</p>
+    <p class="order-id" id="orderId"></p>
+    <button type="button" class="btn" id="okCerrar">Seguir navegando</button>
+  </div>
+</div>
 
 <script>
   // scroll reveal
@@ -375,9 +499,9 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   // hero load reveal
   window.addEventListener('load',()=>document.querySelector('.hero-copy').style.opacity=1);
-  // Pega aquí tu link de pago de Culqi cuando lo tengas:
-  const CHECKOUT_URL = "https://express.culqi.com/pago/3634BCCCCE";
-  function comprar(e){ e.preventDefault(); if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; } else { alert('Pago en camino 🌊\\n\\n[Pendiente: conectar el link de pago de Culqi]'); } return false; }
 </script>
+<script src="config.js"></script>
+<script src="legal.js"></script>
+<script src="carrito.js"></script>
 </body>
 </html>
