@@ -3,5 +3,10 @@
   "buildCommand": "echo 'static site, no build needed'",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/charge.js": {
+      "maxDuration": 60
+    }
+  }
 }

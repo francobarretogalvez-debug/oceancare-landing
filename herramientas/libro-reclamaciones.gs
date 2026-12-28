@@ -1,8 +1,9 @@
 /**
- * OceanCare — Libro de Reclamaciones (Google Apps Script, gratis)
+ * OceanCare — Libro de Reclamaciones y pedidos (Google Apps Script, gratis)
  *
- * Recibe la hoja desde la web, le pone número correlativo, fecha y hora, la guarda en
+ * Reclamos: recibe la hoja desde la web, le pone número correlativo, fecha y hora, la guarda en
  * una hoja de cálculo privada y envía la copia al consumidor y a la empresa.
+ * Pedidos: recibe cada compra ya cobrada, la guarda en la pestaña "Pedidos" y avisa por correo.
  * Los pasos para instalarlo están en herramientas/LEEME.md
  */
 var EMPRESA = {
@@ -18,16 +19,21 @@ var MAX_POR_CORREO = 3;
 var COLUMNAS = ['Número', 'Fecha y hora', 'Responder hasta', 'Tipo', 'Nombre', 'Documento', 'Correo', 'Teléfono',
   'Domicilio', 'Menor de edad', 'Representante', 'Bien', 'Monto S/', 'Descripción', 'Detalle', 'Pedido',
   'Responder por', 'Copia enviada', 'Observaciones y acciones del proveedor', 'Fecha de respuesta', 'Id de envío'];
+var COLUMNAS_PEDIDO = ['Pedido', 'Fecha y hora', 'Despachar hasta', 'Nombre', 'Celular', 'Correo', 'Dirección', 'Distrito', 'Ciudad',
+  'Referencia', 'Productos', 'Total S/', 'Medio de pago', 'Cargo de Culqi', 'Comprobante emitido', 'Fecha de despacho', 'Notas'];
 var PIE = 'Destinatario: consumidor. La formulación del reclamo no impide acudir a otras vías de solución de controversias ' +
   'ni es requisito previo para interponer una denuncia ante el INDECOPI. El proveedor debe dar respuesta en un plazo ' +
   'no mayor de quince (15) días hábiles, improrrogables.';
 
 function doPost(e) {
   var salida;
-  try { salida = registrar(JSON.parse(e.postData.contents)); }
+  try {
+    var x = JSON.parse(e.postData.contents);
+    salida = x.accion === 'pedido' ? registrarPedido(x) : registrar(x);
+  }
   catch (err) {
     console.error(err);
-    salida = { ok: false, error: err.publico ? err.message : 'No pudimos registrar tu hoja.' };
+    salida = { ok: false, error: err.publico ? err.message : 'No pudimos registrar tus datos.' };
   }
   return ContentService.createTextOutput(JSON.stringify(salida)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -84,6 +90,68 @@ function registrar(x) {
   return respuesta(d, numero, fecha, limite, enviado);
 }
 
+/** Solo entra lo que manda nuestro servidor, que conoce la clave. La web nunca la ve. */
+function registrarPedido(x) {
+  var p = PropertiesService.getScriptProperties(), clave = p.getProperty('clavePedidos');
+  if (!clave || x.clave !== clave) throw fallo('Clave de pedidos incorrecta.');
+  var cargo = t(x.cargo, 60), prueba = x.prueba !== false;
+  if (!/^chr_/.test(cargo)) throw fallo('Falta el cargo.');
+  var d = {
+    nombre: t(x.nombre, 80), telefono: t(x.telefono, 15), correo: t(x.correo, 100), direccion: t(x.direccion, 100), distrito: t(x.distrito, 60),
+    ciudad: t(x.ciudad, 30), referencia: t(x.referencia, 150), detalle: t(x.detalle, 300), total: t(x.total, 12), medio: t(x.medio, 20)
+  };
+  var candado = LockService.getScriptLock(), numero, fecha, limite;
+  candado.waitLock(10000);
+  try {
+    var hoja = abrirPedidos(), previo = buscarCargo(hoja, cargo);
+    if (previo) return { ok: true, numero: previo };
+    var cuenta = prueba ? 'pedidoPrueba' : 'pedidoReal', n = Number(p.getProperty(cuenta) || 0) + 1, ahora = new Date();
+    numero = (prueba ? 'PRUEBA-' : 'P-') + ('0000' + n).slice(-Math.max(4, String(n).length));
+    fecha = Utilities.formatDate(ahora, ZONA, 'dd/MM/yyyy HH:mm');
+    limite = Utilities.formatDate(new Date(ahora.getTime() + 72 * 3600000), ZONA, 'dd/MM/yyyy HH:mm');
+    hoja.appendRow([numero, fecha, limite, d.nombre, d.telefono, d.correo, d.direccion, d.distrito, d.ciudad, d.referencia,
+      d.detalle, d.total, d.medio, cargo, '', '', ''].map(celda));
+    p.setProperty(cuenta, String(n));
+    SpreadsheetApp.flush();
+  } finally { candado.releaseLock(); }
+
+  // El pedido ya quedó guardado: si falla un correo, el otro igual sale.
+  var datos = [['Pedido', numero], ['Fecha y hora', fecha + ' (hora de Lima)'], ['Productos', d.detalle], ['Total pagado', 'S/ ' + d.total], ['Medio de pago', d.medio],
+    ['Nombre', d.nombre], ['Celular', d.telefono], ['Correo', d.correo], ['Dirección', d.direccion + ', ' + d.distrito + ', ' + d.ciudad], ['Referencia', d.referencia]];
+  var marca = prueba ? '[PRUEBA] ' : '';
+  try {
+    MailApp.sendEmail({ to: EMPRESA.correo, replyTo: d.correo, name: 'Pedidos OceanCare', subject: marca + 'Nuevo pedido ' + numero + ': ' + d.distrito + ', S/ ' + d.total,
+      htmlBody: carta('Nuevo pedido ' + numero, '<p><b>Falta:</b> emitir el comprobante y despachar antes del ' + h(limite) + '.</p>', datos.concat([['Cargo de Culqi', cargo]])) });
+  } catch (err) { console.error('aviso de pedido', err); }
+  try {
+    // En modo de prueba la copia del cliente llega a la empresa, nunca al correo que se escribió en el formulario.
+    MailApp.sendEmail({ to: prueba ? EMPRESA.correo : d.correo, replyTo: EMPRESA.correo, name: 'OceanCare', subject: marca + 'Recibimos tu pedido ' + numero,
+      htmlBody: carta('Gracias por tu compra', '<p>Recibimos tu pago. Despachamos en 24 a 72 horas y luego llega en 1 a 2 días en Lima y en 3 a 6 días en provincias.</p>' +
+        '<p>Si algún dato está mal, responde este correo apenas puedas.</p>', datos) });
+  } catch (err) { console.error('copia del pedido', err); }
+  return { ok: true, numero: numero };
+}
+
+function carta(titulo, intro, datos) {
+  return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1a1a1a"><h2>' + h(titulo) + '</h2>' + intro + '<table cellpadding="7" style="border-collapse:collapse;width:100%">' +
+    datos.map(function (f) {
+      return '<tr><td style="border:1px solid #bbb;width:32%;vertical-align:top"><b>' + h(f[0]) + '</b></td><td style="border:1px solid #bbb">' + (h(f[1]) || '-') + '</td></tr>';
+    }).join('') + '</table><p style="font-size:12px">' + h(EMPRESA.razonSocial) + ' · RUC ' + h(EMPRESA.ruc) + ' · ' + h(EMPRESA.correo) + '</p></div>';
+}
+
+function abrirPedidos() {
+  var libro = abrirHoja().getParent(), s = libro.getSheetByName('Pedidos') || libro.insertSheet('Pedidos', libro.getSheets().length);
+  if (s.getLastRow() === 0) { s.appendRow(COLUMNAS_PEDIDO); s.setFrozenRows(1); }
+  return s;
+}
+
+function buscarCargo(s, cargo) {
+  if (s.getLastRow() < 2) return null;
+  var c = COLUMNAS_PEDIDO.indexOf('Cargo de Culqi'), v = s.getRange(2, 1, s.getLastRow() - 1, COLUMNAS_PEDIDO.length).getDisplayValues();
+  for (var i = v.length - 1; i >= 0; i--) if (v[i][c] === cargo) return v[i][0];
+  return null;
+}
+
 function respuesta(d, numero, fecha, limite, enviado) {
   return { ok: true, numero: numero, correoEnviado: enviado, hoja: filas(d, fecha), pie: PIE };
 }
@@ -113,7 +181,7 @@ function abrirHoja() {
     libro = SpreadsheetApp.create('OceanCare - Libro de Reclamaciones');
     p.setProperty('hojaId', libro.getId());
   }
-  var s = libro.getSheets()[0];
+  var s = libro.getSheets().filter(function (x) { return x.getName() !== 'Pedidos'; })[0]; // los pedidos tienen su propia pestaña
   if (s.getLastRow() === 0) { s.appendRow(COLUMNAS); s.setFrozenRows(1); }
   return s;
 }
@@ -148,5 +216,10 @@ function h(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 function celda(v) { v = String(v); return /^[=+\-@\t\r]/.test(v) || /^\d/.test(v) ? "'" + v : v; } // texto, nunca fórmula
 function fallo(m) { var e = new Error(m); e.publico = true; return e; }
 
-/** Ejecútala una vez desde el editor: pide los permisos y crea la hoja de cálculo. */
-function instalar() { console.log('Hoja lista: ' + abrirHoja().getParent().getUrl()); }
+/** Ejecútala desde el editor: pide los permisos, crea las hojas y muestra la clave que va en Vercel (PEDIDOS_CLAVE). */
+function instalar() {
+  var p = PropertiesService.getScriptProperties(), clave = p.getProperty('clavePedidos');
+  if (!clave) { clave = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); p.setProperty('clavePedidos', clave); }
+  console.log('Hoja lista: ' + abrirPedidos().getParent().getUrl());
+  console.log('Clave de pedidos (cópiala solo en Vercel, no la compartas): ' + clave);
+}
